@@ -1,0 +1,99 @@
+.sw-servicios {
+  overflow: hidden;            /* las hojas salen por los costados */
+  padding: 64px var(--container-padding);
+}
+
+.sw-servicios__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ---------- Cards ---------- */
+.sw-servicios__lista {
+  position: relative;
+  isolation: isolate;          /* las hojas quedan detrás de las cards, no detrás de la página */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Hojas doradas (mobile) ---------- */
+.sw-servicios__hoja {
+  position: absolute;
+  z-index: -1;
+  overflow: visible;
+  fill: var(--color-footer);
+  pointer-events: none;
+}
+
+.sw-servicios__hoja--1 { top: 4%;  right: -70px; width: 250px; height: 250px; transform: rotate(25deg); }
+.sw-servicios__hoja--2 { top: 50%; left: -80px;  width: 270px; height: 270px; transform: rotate(-140deg); }
+.sw-servicios__hoja--3 { top: 80%; right: -40px; width: 160px; height: 160px; transform: rotate(70deg); }
+
+/* ---------- Cierre de la sección ---------- */
+.sw-servicios__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.sw-servicios__nota.paragraph {
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Botón con borde verde y esquinas redondeadas, como en el diseño */
+.sw-servicios__cta .button {
+  color: var(--color-green);
+  border-width: 1px;
+  border-radius: 16px;
+  min-height: 52px;
+}
+
+/* =========================================================
+   Desktop: las cuatro cards en fila
+   ========================================================= */
+@media (min-width: 1024px) {
+  .sw-servicios {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-servicios__contenido {
+    max-width: 1240px;
+    margin-inline: auto;
+    gap: 44px;
+  }
+
+  .sw-servicios__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto;   /* filas compartidas por el subgrid de cada card: título, texto, lista y precio */
+    column-gap: 22px;
+    row-gap: 12px;
+  }
+
+  .sw-servicios__hoja--1 { top: 17px;   left: -155px; right: auto; width: 285px; height: 299px; transform: rotate(160deg); }
+  .sw-servicios__hoja--2 { top: auto;   bottom: 4%;   left: auto; right: -160px; width: 280px; height: 280px; transform: rotate(-76deg); }
+  .sw-servicios__hoja--3 { top: 34%;    left: 47%;    right: auto; width: 150px; height: 150px; transform: rotate(80deg); }
+
+  .sw-servicios__cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .sw-servicios__nota.paragraph {
+    text-align: left;
+  }
+
+  .sw-servicios__cta .button {
+    align-self: center;
+    min-width: 0;
+    padding-inline: 30px;
+  }
+}

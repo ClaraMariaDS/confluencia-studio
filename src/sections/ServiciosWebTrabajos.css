@@ -1,0 +1,40 @@
+/* Fondo crema un poco más oscuro, como en el diseño.
+   Va por encima de la forma dorada del hero, que termina acá. */
+.sw-trabajos {
+  position: relative;
+  z-index: 1;
+  padding: 64px var(--container-padding);
+  background-color: color-mix(in srgb, var(--color-crema-suave) 40%, var(--color-crema));
+}
+
+.sw-trabajos__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.sw-trabajos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+/* ---------- Desktop: dos columnas ---------- */
+@media (min-width: 1024px) {
+  .sw-trabajos {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-trabajos__contenido {
+    max-width: 1240px;
+    margin-inline: auto;
+    gap: 64px;
+  }
+
+  .sw-trabajos__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 44px;
+    row-gap: 64px;
+  }
+}

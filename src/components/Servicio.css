@@ -1,0 +1,112 @@
+/* Card translúcida: deja ver las hojas doradas de atrás, desenfocadas */
+.servicio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 22px;
+  background-color: color-mix(in srgb, var(--color-crema-claro) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 22px 48px -20px rgba(36, 30, 34, 0.28),
+    0 4px 12px -6px rgba(36, 30, 34, 0.12),
+    inset 0 1px 0 color-mix(in srgb, var(--color-crema-claro) 90%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-crema-claro) 60%, transparent);
+}
+
+/* ---------- Siluetas: cada card con sus esquinas ---------- */
+.servicio--forma-1 { border-radius: 32px 12px 36px 16px; }
+.servicio--forma-2 { border-radius: 16px 36px 12px 32px; }
+.servicio--forma-3 { border-radius: 36px 16px 32px 12px; }
+.servicio--forma-4 { border-radius: 12px 32px 16px 36px; }
+
+/* ---------- Texto ---------- */
+/* Doble clase para ganarle al tamaño de los títulos de sección de la página */
+.servicio .servicio__titulo.title {
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.05;
+}
+.servicio .paragraph {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ---------- Qué incluye ---------- */
+.servicio__incluye {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-linea);
+}
+
+.servicio__incluye li {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* ---------- Precio desde ---------- */
+/* Al pie de la card, separado por una línea: "Desde" chico y el monto en Cormorant verde */
+.servicio__precio {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-linea);
+}
+
+.servicio__precio span {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--color-text);
+}
+
+.servicio__precio strong {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--color-green);
+    font-variant-numeric: lining-nums;   /* números del mismo alto, más fáciles de leer en un precio */
+}
+
+/* El punto verde antes de cada ítem */
+.servicio__incluye li::before {
+  content: '·';
+  color: var(--color-green);
+  font-weight: 700;
+}
+
+/* ---------- Desktop ---------- */
+/* Dentro de una grilla con subgrid, título, texto y lista quedan
+   alineados entre todas las cards, aunque los textos midan distinto */
+@media (min-width: 1024px) {
+  .servicio {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    padding: 30px;
+  }
+
+  .servicio .servicio__titulo.title {
+    min-height: 2.1em;
+    font-size: clamp(22px, 2.6vw, 30px);
+  }
+
+  .servicio__incluye {
+    align-self: start;
+  }
+
+  /* El precio queda al pie, a la misma altura en las cuatro cards */
+  .servicio__precio {
+    align-self: end;
+  }
+}

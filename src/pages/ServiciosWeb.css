@@ -1,0 +1,124 @@
+/* La forma dorada del hero sale de la pantalla: sin scroll lateral */
+.servicios-web {
+  overflow-x: clip;
+  --title-em-color: var(--color-green);
+}
+
+/* ---------- Encabezado: solo el logo, igual que el del Nav del sitio ---------- */
+.sw-encabezado {
+  position: relative;
+  z-index: 2;               /* por encima de la forma dorada */
+  padding: 24px var(--container-padding);
+}
+
+.sw-encabezado img {
+  height: 115px;
+  width: auto;
+  margin-block: -38px;      /* descuenta el espacio transparente del PNG */
+  /* Corrido hacia la esquina superior izquierda, como en el resto del sitio */
+  transform: translate(calc(-1 * var(--container-padding)), -4px);
+}
+
+/* ---------- Títulos de sección de esta página: Cormorant medium, como en el diseño ---------- */
+.servicios-web .title--section {
+  font-weight: 500;
+  font-size: clamp(34px, 5.2vw, 58px);
+  line-height: 1.04;
+}
+
+/* =========================================================
+   Piezas compartidas por las secciones de esta página
+   ========================================================= */
+
+/* Texto de bajada, un poco más grande que el párrafo común */
+.servicios-web .sw-bajada {
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.6;
+}
+
+/* Tarjeta translúcida (efecto vidrio), como las cards de servicio */
+.sw-vidrio {
+  background-color: color-mix(in srgb, var(--color-crema-claro) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 22px 48px -20px rgba(36, 30, 34, 0.28),
+    0 4px 12px -6px rgba(36, 30, 34, 0.12),
+    inset 0 1px 0 color-mix(in srgb, var(--color-crema-claro) 90%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-crema-claro) 60%, transparent);
+}
+
+/* Siluetas orgánicas: cada tarjeta con sus esquinas */
+.sw-forma-1 { border-radius: 32px 12px 36px 16px; }
+.sw-forma-2 { border-radius: 12px 36px 16px 32px; }
+.sw-forma-3 { border-radius: 36px 16px 32px 12px; }
+
+/* Ícono dentro de una forma orgánica verde muy suave */
+.sw-icono {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 58% 42% 63% 37% / 45% 57% 43% 55%;
+  background-color: color-mix(in srgb, var(--color-green) 12%, var(--color-crema-claro));
+  box-shadow:
+    0 10px 22px -12px rgba(36, 30, 34, 0.3),
+    inset 0 1px 0 color-mix(in srgb, var(--color-crema-claro) 95%, transparent);
+  color: var(--color-green);
+}
+
+.sw-icono svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Lista con punto verde antes de cada ítem */
+.sw-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sw-lista li {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.sw-lista li::before {
+  content: '·';
+  color: var(--color-green);
+  font-weight: 700;
+}
+
+/* Botones de esta página: esquinas más redondeadas, como en el diseño */
+.servicios-web .button {
+  min-height: 52px;
+  border-radius: 16px;
+}
+
+/* Botón verde relleno */
+.servicios-web .sw-boton-verde {
+  --button-fondo: var(--color-green);
+  --button-texto: var(--color-crema);
+}
+
+/* Botón con borde verde */
+.servicios-web .sw-boton-borde {
+  color: var(--color-green);
+}
+
+/* Botón con borde crema, para fondos verdes */
+.servicios-web .sw-boton-crema {
+  color: var(--color-crema);
+}
+/* El logo lo muestra el Nav: este bloque solo reserva el espacio */
+.sw-encabezado {
+  visibility: hidden;
+}

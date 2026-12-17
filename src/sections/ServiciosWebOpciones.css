@@ -1,0 +1,44 @@
+.sw-opciones {
+  padding: 64px var(--container-padding);
+}
+
+.sw-opciones__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sw-opciones__encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sw-opciones__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- Desktop: las dos ofertas lado a lado ---------- */
+@media (min-width: 1024px) {
+  .sw-opciones {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-opciones__contenido {
+    max-width: 1240px;
+    margin-inline: auto;
+    gap: 44px;
+  }
+
+  .sw-opciones__encabezado .sw-bajada {
+    max-width: 66%;
+  }
+
+  .sw-opciones__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}

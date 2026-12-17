@@ -1,0 +1,50 @@
+/* Bloque oscuro final: texto crema, botón dorado */
+.sw-cierre {
+  --color-text: var(--color-crema);
+  --color-title: var(--color-crema);
+  --title-em-color: var(--color-crema);
+
+  padding: 64px var(--container-padding);
+  background-color: var(--color-oscuro);
+  text-align: center;
+}
+
+.sw-cierre__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.sw-cierre .title--page {
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.sw-cierre .button {
+  min-height: 62px;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .sw-cierre {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-cierre__contenido {
+    align-items: center;
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+
+  .sw-cierre .button {
+    align-self: center;
+    min-height: 68px;
+    margin-top: 16px;
+    padding-inline: 44px;
+    font-size: 19px;
+  }
+}

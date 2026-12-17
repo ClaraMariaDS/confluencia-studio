@@ -1,0 +1,71 @@
+/* Banda verde: texto crema y botón con borde crema */
+.sw-asesoria {
+  --color-text: var(--color-crema);
+  --color-title: var(--color-crema);
+  --title-em-color: var(--color-crema);
+
+  padding: 64px var(--container-padding);
+  background-color: var(--color-green);
+}
+
+.sw-asesoria__contenido,
+.sw-asesoria__texto,
+.sw-asesoria__accion {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sw-asesoria__texto .sw-bajada {
+  max-width: 52ch;
+}
+
+.sw-asesoria__precio {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  color: var(--color-text);
+}
+
+.sw-asesoria__precio strong {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 44px);
+  font-variant-numeric: lining-nums;
+}
+
+/* Leyenda chica bajo el botón */
+.sw-asesoria__leyenda.paragraph {
+  max-width: 36ch;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* ---------- Desktop: texto a la izquierda, precio y botón a la derecha ---------- */
+@media (min-width: 1024px) {
+  .sw-asesoria {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-asesoria__contenido {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 44px;
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .sw-asesoria__texto {
+    flex: 1 1 560px;
+  }
+
+  .sw-asesoria__accion {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .sw-asesoria__accion .button {
+    min-width: 0;
+    padding-inline: 44px;
+  }
+}

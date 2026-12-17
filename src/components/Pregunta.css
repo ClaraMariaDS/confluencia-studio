@@ -1,0 +1,119 @@
+.pregunta {
+  border-bottom: 1px solid var(--color-linea-fuerte);
+}
+
+/* ---------- Pregunta (la parte que se toca) ---------- */
+.pregunta summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--color-title);
+}
+
+/* Saca el triangulito que el navegador pone por defecto */
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- Ícono +, que gira a × al abrir ---------- */
+.pregunta__icono {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: 50%;
+  color: var(--color-green);
+  transition: transform 0.15s ease;
+}
+
+.pregunta__icono svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.pregunta[open] .pregunta__icono {
+  transform: rotate(45deg);
+}
+
+/* ---------- Respuesta ---------- */
+.pregunta p {
+  padding-bottom: 22px;
+  padding-right: 44px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--color-text);
+}
+/* ---------- Transición al abrir y cerrar ---------- */
+/* La respuesta crece y se achica de forma suave */
+.pregunta {
+  interpolate-size: allow-keywords;
+}
+
+.pregunta::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+
+.pregunta[open]::details-content {
+  block-size: auto;
+}
+
+/* Además, el texto aparece con un fundido y un leve desplazamiento */
+.pregunta[open] p {
+  animation: pregunta-aparece 0.35s ease;
+}
+
+@keyframes pregunta-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pregunta summary {
+    gap: 22px;
+    min-height: 76px;
+    font-size: 19px;
+  }
+
+  .pregunta__icono {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pregunta__icono svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pregunta p {
+    max-width: 62ch;
+    padding-bottom: 30px;
+    padding-right: 0;
+  }
+}

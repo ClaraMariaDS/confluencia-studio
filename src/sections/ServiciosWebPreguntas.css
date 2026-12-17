@@ -1,0 +1,41 @@
+.sw-preguntas {
+  padding: 64px var(--container-padding);
+}
+
+.sw-preguntas__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sw-preguntas__lista {
+  border-top: 1px solid var(--color-linea-fuerte);
+}
+
+/* ---------- Desktop: título a la izquierda, preguntas a la derecha ---------- */
+@media (min-width: 1024px) {
+  .sw-preguntas {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-preguntas__contenido {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 64px;
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .sw-preguntas__contenido > .title {
+    flex: 4 1 0;
+  }
+
+  .sw-preguntas__lista {
+    flex: 8 1 0;
+  }
+}
+
+/* Nota de vigencia de precios, debajo de las preguntas */
+.sw-preguntas__nota {
+  margin-top: 22px;
+}

@@ -1,0 +1,191 @@
+/* =========================================================
+   CONFLUENCIA — Estilos globales
+   Tokens (variables), reset y estilos base.
+   Mobile first: el diseño base es mobile; desktop se ajusta
+   ampliando el ancho máximo (media queries al final, más adelante).
+   Los estilos propios de cada componente van en su archivo.
+   ========================================================= */
+
+/* Solo se cargan los pesos y estilos que usa el diseño */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600;1,700&family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* ---------- Paleta (los colores en sí, nunca se redefinen) ---------- */
+  --color-crema: #F3ECE3;
+  --color-oscuro: #241E22;
+  --color-rojo: #C2503B;
+
+  /* ---------- Roles (para qué se usa cada color; las secciones pueden redefinirlos) ---------- */
+  --color-bg: var(--color-crema);       /* fondo */
+  --color-text: var(--color-oscuro);    /* texto principal */
+  --color-title: var(--color-oscuro);   /* títulos */
+  --color-accent: #EAC301;        /* amarillo de marca */
+  --color-green: #1C6E5B;         /* verde de las formas de fondo */
+  --color-terracota: #C8553D;     /* borde de la card de fecha (PENDIENTE hex de Figma) */
+  --color-footer: #E8B33C;        /* amarillo del footer */
+  --color-highlight: #E8B33C;           /* "Studio" del hero de la home, amarillo */
+  --color-hero-bg: #DDE6C3;       /* fondo del hero mientras carga el video (PENDIENTE hex de Figma) */
+  --color-verde-marca: #1A6849;
+  --color-crema-suave: #EAE0D4;
+--color-crema-claro: #FBF7F1;
+--color-linea: rgba(36, 30, 34, 0.13);
+--color-linea-fuerte: rgba(36, 30, 34, 0.25);
+  
+  /* ---------- Familias ---------- */
+  --font-display: 'DM Serif Display', Georgia, serif;     /* título del hero */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;     /* títulos de sección y párrafos destacados */
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;   /* textos de apoyo */
+  --font-mono: 'Space Mono', 'Courier New', monospace;    /* cards y footer */
+
+  /* ---------- Escala tipográfica (valores de Figma, mobile) ---------- */
+  /* Título hero: "Te abrimos las puertas de nuestro Studio" */
+  --title-hero-size: clamp(44px, 14vw, 58px);  /* 58px desde 412px; se achica en celulares más chicos */
+  --title-hero-line-height: 0.83;              /* 83%: las líneas se encastran, es intencional */
+  --title-hero-max-width: none;                /* los cortes de línea van fijos en el texto */
+
+  /* Título de página: el principal de Servicios, Recientes y Clínica */
+  --title-page-size: clamp(44px, 14vw, 58px);  /* 58px desde 412px; se achica en celulares más chicos */
+  --title-page-line-height: 1.03;              /* proporcional al tamaño (60/58) */
+
+  /* Título de sección: "Este es el espacio donde confluímos" */
+  --title-section-size: 48px;
+  --title-section-line-height: 54px;
+
+  /* Subtítulo: "Creamos," */
+  --title-sub-size: 36px;
+  --title-sub-line-height: 36px;    /* token Static/Headline Medium/Line Height */
+
+  /* Párrafo destacado: "Confluír es sumar nuestros talentos..." */
+  --text-featured-size: 36px;
+  --text-featured-line-height: 45px;
+
+  /* Párrafo de apoyo: "Identidad & Estrategia de marcas..." */
+  --text-body-size: 20px;
+  --text-body-line-height: 37px;
+
+  /* Texto chico (sans): footer */
+  --text-small-size: 16px;
+  --text-small-line-height: 1.8;
+
+  /* Etiqueta mono: cards (18px) y footer (16px) */
+  --label-size: 18px;
+  --label-size-sm: 16px;
+  --label-line-height: 36px;        /* token Static/Headline Medium/Line Height */
+  --label-letter-spacing: 1px;
+
+  /* ---------- Espaciados ---------- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* ---------- Layout ---------- */
+  --container-padding: 32px;      /* margen lateral del diseño mobile */
+  --container-max: 1200px;        /* tope en desktop */
+  --text-max-width: 300px;        /* ancho de los bloques de texto en mobile, como en Figma */
+  --hero-radius: 70px;            /* esquina inferior derecha del hero */
+  --hero-overlay: rgba(221, 230, 195, 0.45); /* veladura verde sobre el video: el último número es la opacidad */
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Utilidades ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* Foco visible para navegación con teclado */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Respeta a quien prefiere menos movimiento (incluye el video en loop) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — mobile first
+   Base: mobile. Tablet desde 768px. Desktop desde 1024px.
+   Acá se ajustan las variables generales; cada componente
+   tiene sus propios ajustes al final de su CSS.
+   ========================================================= */
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 48px;
+    --text-max-width: 560px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-padding: 64px;
+    --text-max-width: 640px;
+
+    /* Títulos principales (hero de la home y títulos de página) en 100px */
+    --title-hero-size: 100px;
+    --title-hero-line-height: 83px;    /* misma proporción que en mobile (58/48) */
+    --title-page-size: 100px;
+    --title-page-line-height: 100px;
+  }
+}
+/* ---------- Transición entre páginas ---------- */
+/* Cada página entra con un fundido y un leve desplazamiento hacia arriba */
+.page-transition {
+  animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

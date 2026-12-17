@@ -1,0 +1,73 @@
+.criterios {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.criterios__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* Más chico que el ícono general, y cada uno con su forma */
+.criterios__icono {
+  width: 44px;
+  height: 44px;
+}
+
+.criterios__icono svg {
+  width: 22px;
+  height: 22px;
+}
+
+.criterios__icono--2 { border-radius: 42% 58% 38% 62% / 55% 43% 57% 45%; }
+.criterios__icono--3 { border-radius: 63% 37% 48% 52% / 40% 60% 45% 55%; }
+
+.criterios__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.criterios__texto strong {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.criterios__texto span {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .criterios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .criterios__item {
+    padding: 22px;
+  }
+
+  .criterios__icono {
+    width: 52px;
+    height: 52px;
+  }
+
+  .criterios__icono svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .criterios__texto strong {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+}

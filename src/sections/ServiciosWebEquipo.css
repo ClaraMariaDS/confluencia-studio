@@ -1,0 +1,107 @@
+.sw-equipo {
+  padding: 64px var(--container-padding);
+}
+
+.sw-equipo__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ---------- Fotos ---------- */
+.sw-equipo__personas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-left: 100px;
+}
+
+.sw-equipo__persona {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Sin foto: relleno rayado, como en el diseño */
+.sw-equipo__foto {
+  aspect-ratio: 358 / 460;
+  overflow: hidden;
+  border: 1px solid var(--color-linea);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-crema-suave) 0 10px,
+    var(--color-crema) 10px 20px
+  );
+}
+
+.sw-equipo__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Nombre y rol ---------- */
+.sw-equipo__persona figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sw-equipo__nombre {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--color-title);
+}
+
+.sw-equipo__persona .paragraph {
+  line-height: 1.45;
+}
+
+/* =========================================================
+   Desktop: título a la izquierda, fotos a la derecha
+   ========================================================= */
+@media (min-width: 1024px) {
+  .sw-equipo {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-equipo__contenido {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 64px;
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .sw-equipo__contenido > .title {
+    flex: 5 1 0;
+    padding-bottom: 64px;
+  }
+
+  .sw-equipo__personas {
+    flex: 7 1 0;
+    gap: 30px;
+  }
+
+  .sw-equipo__persona {
+    gap: 16px;
+  }
+
+  .sw-equipo__nombre {
+    font-size: clamp(22px, 2.6vw, 30px);
+  }
+}
+/* Celular y tablet: las fotos centradas debajo del título */
+@media (max-width: 1023px) {
+  .sw-equipo__personas {
+    justify-content: center;
+    margin-inline: auto;
+  }
+  .sw-equipo__personas{
+    padding-left:0px;
+  }
+}

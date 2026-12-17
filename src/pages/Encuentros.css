@@ -1,0 +1,48 @@
+/* Mismo formato que la página de Clínica de proyectos */
+.sesion {
+  padding-bottom: 96px;
+}
+
+/* ---------- Título ---------- */
+.sesion__intro {
+  padding-top: 140px;
+}
+
+/* ---------- Bloques de texto ---------- */
+.sesion__bloque {
+  margin-top: 64px;
+}
+
+.sesion__bloque .title {
+  max-width: var(--text-max-width);
+}
+
+.sesion__parrafos {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 24px;
+  max-width: var(--text-max-width);
+}
+
+/* ---------- Botón final ---------- */
+.sesion__cta {
+  margin-top: 48px;
+}
+/* Enlaces dentro de los párrafos: subrayados, del mismo color del texto */
+.sesion__parrafos a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.sesion__parrafos a:hover {
+  opacity: 0.7;
+}
+.sesion__bloque-cta {
+  margin-top: 40px;
+}
+.sesion__bloque-cta a:hover {
+  opacity: 0.7;
+}

@@ -1,0 +1,99 @@
+/* El color sale de --color-text: sobre fondo crema es oscuro,
+   y dentro de una sección verde se vuelve crema automáticamente */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: 12px 20px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: var(--label-line-height);
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Hover: un tinte suave del mismo color del texto; funciona en fondo claro y oscuro */
+.button:hover {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* Variante con flecha */
+.button--arrow {
+  justify-content: space-between;
+  padding: 16px 20px;
+  text-align: left;
+}
+
+.button__arrow {
+  flex-shrink: 0;
+}
+
+/* ---------- Variante link: texto subrayado, sin borde ---------- */
+/* Doble clase para que le gane también a los ajustes responsive del final */
+.button.button--link {
+  justify-content: flex-start;
+  gap: 12px;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.6;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.button.button--link:hover {
+  background-color: transparent;
+  opacity: 0.7;
+}
+/* Ícono opcional del botón: se pinta del color del texto */
+.button__icono {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+/* ---------- Variante relleno: fondo de color, sin borde ---------- */
+/* El fondo y el texto se cambian con --button-fondo y --button-texto */
+.button.button--relleno {
+  background-color: var(--button-fondo, var(--color-footer));
+  color: var(--button-texto, var(--color-oscuro));
+  border-color: transparent;
+  border-radius: 16px;
+}
+
+.button.button--relleno:hover {
+  background-color: color-mix(in srgb, var(--button-fondo, var(--color-footer)) 88%, #000);
+}
+
+/* ---------- Responsive ---------- */
+/* Desde tablet, el botón deja de ocupar todo el ancho */
+@media (min-width: 768px) {
+  .button {
+    align-self: flex-start;
+    width: fit-content;
+    min-width: 320px;
+  }
+}
+
+/* Desde desktop, todos los textos de botones y links en 18px */
+@media (min-width: 1024px) {
+  .button {
+    font-size: 18px;
+  }
+}

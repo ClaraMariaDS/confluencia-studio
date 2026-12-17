@@ -1,0 +1,75 @@
+.proyecto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Capturas: compu atrás, celular adelante abajo a la derecha ---------- */
+.proyecto__capturas {
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.proyecto__compu {
+  width: 86%;
+}
+
+.proyecto__celular {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26%;
+  box-shadow: 0 10px 28px rgba(36, 30, 34, 0.18);
+}
+
+/* ---------- Texto ---------- */
+.proyecto__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proyecto__nombre.title {
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.05;
+}
+
+/* ---------- Etiquetas de herramientas ---------- */
+.proyecto__etiquetas {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.proyecto__etiquetas li {
+  padding: 6px 12px;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--color-text);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .proyecto {
+    gap: 22px;
+  }
+
+  .proyecto__capturas {
+    padding-bottom: 30px;
+  }
+
+  .proyecto__celular {
+    width: 24%;
+    border-width: 4px;
+    border-radius: 24px;
+  }
+
+  .proyecto__nombre.title {
+    font-size: clamp(22px, 2.6vw, 30px);
+  }
+}

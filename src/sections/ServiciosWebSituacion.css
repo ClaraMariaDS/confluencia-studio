@@ -1,0 +1,72 @@
+/* Va por encima de la forma dorada del hero, que termina acá */
+.sw-situacion {
+  position: relative;
+  z-index: 1;
+  padding: 64px var(--container-padding);
+  background-color: color-mix(in srgb, var(--color-crema-suave) 40%, var(--color-crema));
+}
+
+.sw-situacion__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sw-situacion__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sw-situacion__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 30px 22px;
+}
+
+.sw-situacion__card .sw-icono {
+  margin-bottom: 8px;
+}
+
+.sw-situacion__titulo {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  color: var(--color-title);
+}
+
+.sw-situacion__card .paragraph {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.sw-situacion__cierre.paragraph {
+  max-width: 46ch;
+  font-weight: 600;
+}
+
+/* ---------- Desktop: tres en fila ---------- */
+@media (min-width: 1024px) {
+  .sw-situacion {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-situacion__contenido {
+    max-width: 1240px;
+    margin-inline: auto;
+    gap: 44px;
+  }
+
+  .sw-situacion__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  /* La frase de cierre ocupa 2/3 del ancho */
+  .sw-situacion__cierre.paragraph {
+    max-width: 66.666%;
+  }
+}

@@ -1,0 +1,157 @@
+/* ---------- Barra superior ---------- */
+/* Fija arriba. Al principio es transparente (en la home se superpone al video);
+   al scrollear toma fondo crema y se compacta. */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px var(--container-padding);
+  transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Al scrollear: fondo crema, más compacto y una línea sutil abajo */
+.nav--scrolled {
+  background-color: var(--color-bg);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  box-shadow: 0 1px 0 rgba(36, 30, 34, 0.08);
+}
+
+/* ---------- Logo ---------- */
+/* El link se ajusta al logo y lo centra con la hamburguesa */
+.nav__logo {
+  display: flex;
+  align-items: center;
+}
+
+/* El PNG tiene espacio transparente alrededor del dibujo.
+   El margen negativo "descuenta" ese espacio: el logo se ve grande
+   sin que la barra crezca. */
+.nav__logo img {
+  height: 115px;
+  width: auto;
+  margin-block: -38px;
+  /* Arriba de todo: corrido hacia la esquina superior izquierda */
+  transform: translate(calc(-1 * var(--container-padding)), -4px);
+  transition: height 0.3s ease, margin 0.3s ease, transform 0.3s ease;
+}
+
+/* Al scrollear: vuelve a su lugar, alineado con el contenido */
+.nav--scrolled .nav__logo img {
+  height: 80px;
+  margin-block: -20px;
+  transform: none;
+}
+
+/* ---------- Hamburguesa (se transforma en X) ---------- */
+.nav__toggle {
+  position: relative;
+  z-index: 30;              /* queda por encima del menú abierto */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav__toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin-inline: auto;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.nav__toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav__toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Fondo oscuro ---------- */
+.nav__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+   background-color: rgba(36, 30, 34, 0.4);  /* #241E22 al 40% */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.nav__overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- Panel lateral (90% del ancho, desde la derecha) ---------- */
+.nav__menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 25;
+  width: 90%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 112px var(--container-padding) 48px;
+  background-color: var(--color-bg);
+  overflow-y: auto;
+  transform: translateX(100%);
+  visibility: hidden;       /* cerrado, no se puede navegar con teclado */
+  transition: transform 0.4s ease, visibility 0.4s;
+}
+
+.nav__menu.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* ---------- Links principales ---------- */
+.nav__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.nav__link {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--title-section-size);
+  line-height: var(--title-section-line-height);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Página actual y hover: en itálica, como las palabras resaltadas */
+.nav__link.active,
+.nav__link:hover {
+  font-style: italic;
+}
+
+/* ---------- Responsive ---------- */
+/* En pantallas grandes, el 90% sería enorme: el panel se queda en 480px */
+@media (min-width: 768px) {
+  .nav__menu {
+    width: min(90%, 480px);
+  }
+}

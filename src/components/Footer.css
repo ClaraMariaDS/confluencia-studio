@@ -1,0 +1,89 @@
+/* ---------- Variantes ---------- */
+/* Cada variante define su fondo y su color de texto.
+   Párrafos, links e íconos toman ese color solos. */
+.footer--claro {
+  --color-text: var(--color-oscuro);
+  background-color: var(--color-footer);
+}
+
+.footer--oscuro {
+  --color-text: var(--color-crema);
+  background-color: var(--color-oscuro);
+}
+
+.footer__contenido {
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+/* ---------- Redes ---------- */
+.footer__redes {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.footer__redes a {
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.footer__redes a:hover {
+  opacity: 0.7;
+}
+
+/* El SVG funciona como molde y se pinta con el color del texto */
+.footer__icono {
+  display: block;
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-text);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* ---------- Mail y copyright ---------- */
+.footer__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.footer__datos a {
+  text-decoration: none;
+}
+
+.footer__datos a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Ubicación ---------- */
+.footer__ubicacion {
+  max-width: 240px;
+  margin: 56px auto 0;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+/* Desde tablet: redes y datos a la izquierda, ubicación a la derecha */
+@media (min-width: 768px) {
+  .footer__contenido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+
+  .footer__ubicacion {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    justify-self: end;
+    margin: 0;
+    text-align: right;
+  }
+}

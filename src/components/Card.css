@@ -1,0 +1,30 @@
+/* El borde toma el color del texto (crema sobre verde, oscuro sobre crema),
+   salvo que se defina --card-border */
+.card {
+  --card-line: var(--card-border, var(--color-text));
+
+  list-style: none;
+  border: 2px solid var(--card-line);
+  border-radius: 8px;
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.card > * {
+  padding: 24px 20px;
+}
+
+/* Línea divisoria entre bloques */
+.card > * + * {
+  border-top: 2px solid var(--card-line);
+}
+
+/* ---------- Horizontal ---------- */
+.card--horizontal {
+  display: flex;
+}
+
+.card--horizontal > * + * {
+  border-top: 0;
+  border-left: 2px solid var(--card-line);
+}

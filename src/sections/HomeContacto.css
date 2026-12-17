@@ -1,0 +1,93 @@
+/* =========================================================
+   Sección verde: "¿Con quién trabajamos?" + "Contanos de tu proyecto"
+   ========================================================= */
+.home-contacto {
+  /* Dentro de esta sección, el texto pasa a crema.
+     Título, Párrafo y Botón toman estos colores solos. */
+  --color-text: var(--color-crema);
+  --color-title: var(--color-crema);
+
+  position: relative;
+
+  /* Las formas verdes (fondo-verde.svg) se cargan desde HomeContacto.jsx.
+     Se estiran a lo ancho y mantienen sus proporciones. */
+  background-image: var(--fondo-verde);
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: top center;
+
+  /* Misma proporción que el SVG mobile (412 × 1853) */
+  aspect-ratio: 412 / 1853;
+}
+
+.home-contacto__bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.home-contacto__bloque .paragraph {
+  max-width: var(--text-max-width);
+}
+
+/* ---------- Mobile ---------- */
+/* Toda la sección escala con el ancho de la pantalla, igual que el fondo:
+   así los textos caen siempre dentro de cada forma, en cualquier celular.
+   En 412px da los valores de Figma (títulos de 48px, párrafo de 36px). */
+@media (max-width: 767px) {
+  .home-contacto {
+    padding-top: 12vw;
+  }
+
+  .home-contacto__bloque {
+    gap: 9.7vw;
+    padding-inline: 7.8vw;
+    padding-top: 20vw;
+  }
+
+  .home-contacto .title {
+    font-size: 11.65vw;
+    line-height: 1.125;
+  }
+
+  .home-contacto .paragraph {
+    font-size: 8.74vw;
+    line-height: 1.25;
+    max-width: 73vw;
+  }
+
+  /* "Contanos de tu proyecto" se ancla a la forma de abajo */
+  .home-contacto__bloque--cta {
+    position: absolute;
+    top: 64%;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* ---------- Tablet y desktop ---------- */
+/* Fondo desktop de la diseñadora (1280 × 2174).
+   Los textos se ubican en porcentajes, para caer siempre dentro de cada forma. */
+@media (min-width: 768px) {
+  .home-contacto {
+    background-image: var(--fondo-verde-desktop);
+    aspect-ratio: 1280 / 2174;
+    padding-top: 18.5%;          /* % del ancho: escala junto con el fondo */
+  }
+
+  .home-contacto__bloque {
+    padding-left: 16.5%;
+  }
+
+  .home-contacto__bloque .paragraph {
+    max-width: 440px;
+  }
+
+  /* "Contanos de tu proyecto" se ancla a la forma de abajo */
+  .home-contacto__bloque--cta {
+    position: absolute;
+    top: 62%;
+    left: 0;
+    right: 0;
+  }
+}

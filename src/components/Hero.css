@@ -1,0 +1,45 @@
+/* ---------- Contenedor ---------- */
+/* En Figma mide 412 × 539. Se mantiene esa proporción en cualquier ancho,
+   con un tope de alto para que en pantallas grandes no ocupe de más. */
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 412 / 539;
+  max-height: 90svh;
+  min-height: 460px;
+  overflow: hidden;
+  border-bottom-right-radius: var(--hero-radius);
+  background-color: var(--color-hero-bg); /* se ve mientras carga el video */
+}
+
+/* ---------- Video de fondo ---------- */
+/* object-fit: cover lo ajusta para cubrir todo el hero sin deformarse;
+   recorta lo que sobre, centrado */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ---------- Veladura verde ---------- */
+/* Capa translúcida entre el video y el título, para que el texto se lea mejor.
+   Para hacerla más o menos intensa, cambiá --hero-overlay en Global.css */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* background-color: var(--hero-overlay); */
+  pointer-events: none;
+}
+
+/* ---------- Contenido (título) ---------- */
+/* En Figma el título arranca a 128px del borde superior.
+   Escala suave según el ancho de pantalla, entre 112px y 160px. */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(112px, 31vw, 160px);
+}

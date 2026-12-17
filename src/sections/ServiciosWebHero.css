@@ -1,0 +1,102 @@
+/* =========================================================
+   Hero de /servicios-web — mobile first
+   La forma dorada se mide en vw: escala junto con la pantalla.
+   ========================================================= */
+.sw-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 600px;
+  padding: 30px var(--container-padding) 44px;
+}
+
+/* ---------- Forma dorada ---------- */
+.sw-hero__forma {
+  position: absolute;
+  top: -6vw;
+  right: -36vw;
+  width: 111.5vw;
+  height: 136vw;
+  border-radius: 64% 36% 42% 58% / 40% 54% 46% 60%;
+  background-color: var(--color-footer);
+  pointer-events: none;
+}
+
+/* ---------- Texto ---------- */
+.sw-hero__texto {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sw-hero__texto .title--page {
+  max-width: 75vw;
+  font-weight: 500;
+  font-size: clamp(40px, 11.3vw, 52px);
+  line-height: 1.02;
+}
+
+.sw-hero__texto .sw-bajada {
+  max-width: 75vw;
+}
+
+/* ---------- Botones ---------- */
+.sw-hero__botones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* =========================================================
+   Desktop
+   ========================================================= */
+@media (min-width: 1024px) {
+  .sw-hero {
+    justify-content: center;
+    min-height: 720px;
+    padding: 64px var(--container-padding) clamp(64px, 9vw, 120px);
+  }
+
+  .sw-hero__forma {
+    top: -9.4vw;
+    right: -16.7vw;
+    width: 79vw;
+    height: 68.7vw;
+  }
+
+  .sw-hero__texto {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    gap: 30px;
+  }
+
+  /* En escritorio el título va en un solo bloque, sin el corte de línea de celular */
+  .sw-hero__corte {
+    display: none;
+  }
+
+  .sw-hero__texto .title--page {
+    max-width: 960px;
+    font-size: clamp(42px, 6.5vw, 72px);
+  }
+
+  .sw-hero__texto .sw-bajada {
+    max-width: 60ch;
+  }
+
+  .sw-hero__botones {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .sw-hero__botones .button {
+    min-width: 0;
+    padding-inline: 44px;
+  }
+}

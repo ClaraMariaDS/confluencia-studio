@@ -1,0 +1,132 @@
+/* =========================================================
+   /enlaces — mobile first.
+   En pantallas grandes, el amarillo completa los costados
+   y el contenido queda centrado.
+   ========================================================= */
+.enlaces {
+  --color-text: var(--color-oscuro);
+
+  min-height: 100dvh;
+  background-color: var(--color-footer);   /* mismo amarillo del footer */
+}
+
+.enlaces__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 48px var(--container-padding) 40px;
+  text-align: center;
+}
+
+/* ---------- Logo y nombre ---------- */
+.enlaces__logo {
+  width: 96px;
+  height: 96px;
+}
+
+.enlaces .title--marca {
+  margin-top: 16px;
+}
+
+/* ---------- Botones ---------- */
+.enlaces__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+/* En esta página los botones ocupan todo el ancho, en cualquier pantalla,
+   con el texto de Figma: Hanken Grotesk 18px, 1px de espaciado */
+.enlaces .button {
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  padding-block: 6px;
+  border-radius: 999px;       /* botones tipo píldora, como en Figma */
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.enlaces .button em {
+  font-style: italic;
+}
+
+/* El ícono va a la derecha del texto */
+.enlaces .button__icono {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* ---------- Contacto ---------- */
+.enlaces__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  margin-top: 56px;
+}
+
+/* ---------- Pie ---------- */
+.enlaces__pie {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 48px;
+}
+
+.enlaces__pie a {
+  text-decoration: none;
+}
+
+.enlaces__pie a:hover {
+  text-decoration: underline;
+}
+
+/* El logo lleva al inicio del sitio */
+.enlaces__logo-link {
+  display: block;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.enlaces__logo-link:hover {
+  transform: scale(1.05);
+}
+/* ---------- Pantallas grandes: tipografía un poco más grande ---------- */
+@media (min-width: 768px) {
+  .enlaces__contenido {
+    max-width: 560px;
+    padding-top: 72px;
+  }
+
+  .enlaces__logo {
+    width: 112px;
+    height: 112px;
+  }
+
+  .enlaces .title--marca {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .enlaces .button {
+    font-size: 20px;
+  }
+
+  .enlaces .paragraph--featured-sm {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}

@@ -1,0 +1,71 @@
+/* ---------- Común a todos los párrafos ---------- */
+.paragraph {
+  color: var(--color-text);
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+/* ---------- Destacado (serif itálica) ---------- */
+.paragraph--featured {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-style: italic;
+  font-size: var(--text-featured-size);
+  line-height: var(--text-featured-line-height);
+}
+
+/* Palabras en negrita: <strong> dentro del párrafo */
+.paragraph--featured strong {
+  font-weight: 700;
+}
+
+/* ---------- Apoyo (sans) ---------- */
+.paragraph--body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+}
+
+/* ---------- Chico (sans): footer ---------- */
+.paragraph--small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line-height);
+}
+
+/* ---------- Chico en negrita (sans): fechas de la agenda ---------- */
+.paragraph--small-bold {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line-height);
+}
+
+/* ---------- Etiqueta mono: cards (Space Mono Bold, 18px) ---------- */
+.paragraph--label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--label-size);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-letter-spacing);
+}
+
+/* ---------- Etiqueta mono chica: footer (Space Mono Regular, 16px) ---------- */
+.paragraph--label-sm {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--label-size-sm);
+  line-height: 1.8;
+  letter-spacing: var(--label-letter-spacing);
+}
+
+/* ---------- Destacado chico: página de enlaces ---------- */
+.paragraph--featured-sm {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 30px;
+}

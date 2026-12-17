@@ -1,0 +1,117 @@
+.servicios {
+  --title-em-color: var(--color-rojo);   /* "Studio" en rojo en esta página */
+
+  overflow-x: clip;       /* la rama sale de la pantalla sin generar scroll lateral */
+  padding-bottom: 96px;
+}
+
+/* ---------- Intro con la rama amarilla ---------- */
+.servicios__intro {
+  position: relative;
+  min-height: 600px;
+  padding-top: 140px;
+}
+
+.servicios__intro .container {
+  position: relative;
+  z-index: 1;             /* el título queda por encima de la rama */
+}
+
+/* Posición tomada de las capturas; se ajusta a ojo con el SVG real */
+.servicios__rama {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* En mobile se ve solo la rama vertical */
+.servicios__rama--desktop {
+  display: none;
+}
+
+/* ---------- Bloques de servicio ---------- */
+.servicios__bloque {
+  padding-top: 48px;
+}
+
+.servicios__contenido {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.servicios__contenido .title,
+.servicios__parrafos {
+  max-width: var(--text-max-width);
+}
+
+.servicios__parrafos {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 24px;    /* aire extra antes del botón */
+}
+
+/* ---------- Bloque con forma amarilla ---------- */
+/* La forma se estira para cubrir siempre todo el bloque,
+   sin importar cuánto mida el texto en cada pantalla */
+.servicios__bloque--fondo {
+  margin-top: -160px;     /* sube la forma */
+  padding-top: 240px;     /* compensa la subida, el título no se mueve */
+  padding-bottom: 140px;
+  background-image: var(--fondo-amarillo);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* ---------- Responsive ---------- */
+/* Desde tablet: rama y forma amarilla en su versión desktop */
+@media (min-width: 768px) {
+  /* El bloque del título toma la proporción de la rama desktop (1280 × 792).
+     Si el título necesita más alto, el bloque crece. */
+  .servicios__intro {
+    aspect-ratio: 1280 / 792;
+  }
+
+  /* Rama horizontal a todo el ancho, desde arriba de todo (detrás del Nav) */
+  .servicios__rama--mobile {
+    display: none;
+  }
+
+  .servicios__rama--desktop {
+    display: block;
+    top: 0;
+  }
+
+  /* Título con sangría, como en Figma */
+  .servicios__intro .container {
+    padding-left: 16%;
+  }
+
+  /* Forma amarilla horizontal de la diseñadora (1280 × 1084).
+     La proporción funciona como alto mínimo: si el texto necesita más, crece.
+     Los espacios van en % del ancho, para acompañar el tamaño de la forma. */
+  .servicios__bloque--fondo {
+    background-image: var(--fondo-amarillo-desktop);
+    aspect-ratio: 1280 / 1084;
+    margin-top: 0;            /* anula la subida de mobile */
+    padding-top: 16%;         /* en tablet el texto es más alto: arranca más abajo dentro de la forma */
+    padding-bottom: 12%;
+  }
+
+  .servicios__bloque--fondo .servicios__contenido {
+    padding-left: 15.7%;
+  }
+}
+
+/* Desktop: espacios exactos del diseño */
+@media (min-width: 1024px) {
+  .servicios__bloque--fondo {
+    padding-top: 10.7%;
+    padding-bottom: 8%;
+  }
+}

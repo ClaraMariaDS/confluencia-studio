@@ -1,0 +1,139 @@
+.sw-presupuesto {
+  padding: 64px var(--container-padding);
+  background-color: color-mix(in srgb, var(--color-crema-suave) 40%, var(--color-crema));
+}
+
+.sw-presupuesto__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ---------- Criterios ---------- */
+.sw-presupuesto__lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Misma tarjeta translúcida que las cards de servicio */
+.sw-presupuesto__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: color-mix(in srgb, var(--color-crema-claro) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 22px 48px -20px rgba(36, 30, 34, 0.28),
+    0 4px 12px -6px rgba(36, 30, 34, 0.12),
+    inset 0 1px 0 color-mix(in srgb, var(--color-crema-claro) 90%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-crema-claro) 60%, transparent);
+}
+
+.sw-presupuesto__item--1 { border-radius: 48px 16px 40px 20px; }
+.sw-presupuesto__item--2 { border-radius: 20px 48px 16px 40px; }
+.sw-presupuesto__item--3 { border-radius: 40px 20px 48px 16px; }
+
+/* Ícono dentro de una forma orgánica verde muy suave */
+.sw-presupuesto__icono {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: color-mix(in srgb, var(--color-green) 12%, var(--color-crema-claro));
+  box-shadow:
+    0 10px 22px -12px rgba(36, 30, 34, 0.3),
+    inset 0 1px 0 color-mix(in srgb, var(--color-crema-claro) 95%, transparent);
+  color: var(--color-green);
+}
+
+.sw-presupuesto__item--1 .sw-presupuesto__icono { border-radius: 58% 42% 63% 37% / 45% 57% 43% 55%; }
+.sw-presupuesto__item--2 .sw-presupuesto__icono { border-radius: 42% 58% 38% 62% / 55% 43% 57% 45%; }
+.sw-presupuesto__item--3 .sw-presupuesto__icono { border-radius: 63% 37% 48% 52% / 40% 60% 45% 55%; }
+
+.sw-presupuesto__icono svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sw-presupuesto__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.sw-presupuesto__texto strong {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.sw-presupuesto__texto span {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+/* ---------- Frase de cierre ---------- */
+.sw-presupuesto__cierre em {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.2em;
+  color: var(--color-green);
+}
+
+/* =========================================================
+   Desktop: los tres criterios en fila
+   ========================================================= */
+@media (min-width: 1024px) {
+  .sw-presupuesto {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  .sw-presupuesto__contenido {
+    max-width: 1240px;
+    margin-inline: auto;
+    gap: 44px;
+  }
+
+  .sw-presupuesto__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .sw-presupuesto__item {
+    padding: 22px;
+  }
+
+  .sw-presupuesto__icono {
+    width: 52px;
+    height: 52px;
+  }
+
+  .sw-presupuesto__icono svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .sw-presupuesto__texto strong {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+.sw-presupuesto__cierre {
+    max-width: 60ch;
+  }
+
+  /* La frase verde no se parte: si no entra, baja entera al renglón siguiente */
+  .sw-presupuesto__cierre em {
+    font-size: 1.25em;
+    white-space: nowrap;
+  }
+}

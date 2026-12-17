@@ -1,0 +1,152 @@
+/* =========================================================
+   Proceso: bloque dorado con ramas de eucalipto.
+   Celular y tablet: cada paso con su ramita, uno debajo del otro.
+   Escritorio grande (1200px+): una rama horizontal, pasos alternados arriba y abajo.
+   ========================================================= */
+.sw-proceso {
+  margin: 64px 0;
+  padding: 94px var(--container-padding);
+  background-color: var(--color-footer);
+  border-radius: 42% 58% 50% 50% / 5% 4% 6% 5%;   /* bordes apenas orgánicos */
+  overflow: clip;           /* las ramitas nacen del borde de la forma */
+}
+
+.sw-proceso__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.sw-proceso__contenido > .title--section {
+  margin-bottom: 20px;
+}
+
+.sw-proceso__recorrido {
+  position: relative;
+}
+
+/* ---------- Rama horizontal (solo escritorio) ---------- */
+.sw-proceso__rama {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ---------- Pasos (celular): ramita + texto ---------- */
+.sw-proceso__pasos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sw-proceso__pasos li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* El SVG mide 128 × 107 pero la ramita "ocupa" 86 × 67:
+   lo que sobra es el tallo que entra desde el borde (izquierda) y aire para las hojas */
+.sw-proceso__ramita {
+  flex-shrink: 0;
+  width: 128px;
+  height: 107px;
+  margin: -20px -6px -20px -36px;
+  pointer-events: none;     /* el tallo nace del borde de la forma dorada */
+}
+
+.sw-proceso__paso-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sw-proceso__pasos .paragraph {
+  line-height: 1.5;
+}
+
+/* ---------- Frase final ---------- */
+.sw-proceso__cierre.title {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+}
+
+/* =========================================================
+   Escritorio grande: rama horizontal
+   ========================================================= */
+@media (min-width: 1200px) {
+  .sw-proceso {
+    margin: clamp(72px, 7vw, 128px) 0;      /* aire crema arriba y abajo de la forma */
+    padding: calc(clamp(64px, 9vw, 120px) + 44px) var(--container-padding)
+      calc(clamp(64px, 9vw, 120px) + 64px);   /* más aire bajo la frase final */
+    border-radius: 22% 34% 72% 26% / 30% 36% 34% 24%;
+    overflow: visible;
+  }
+
+  .sw-proceso__contenido {
+    max-width: 1240px;
+    margin-inline: auto;
+    gap: 64px;
+  }
+
+  .sw-proceso__contenido > .title--section {
+    margin-bottom: 0;
+  }
+
+  /* El recorrido toma la proporción de la rama (1180 × 230) */
+  .sw-proceso__recorrido {
+    width: calc(100% - 40px);
+    aspect-ratio: 1180 / 230;
+    margin: clamp(48px, 5vw, 88px) 0;       /* aire entre título, rama y frase final */
+  }
+
+  /* El SVG tiene 40px de aire alrededor: se compensa en porcentajes */
+  .sw-proceso__rama {
+    display: block;
+    top: -17.39%;
+    left: -3.39%;
+    width: 111.86%;          /* el SVG tiene más aire a la derecha, para la última hoja */
+    -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 12%);
+    mask-image: linear-gradient(to right, transparent 4%, #000 12%);
+  }
+
+  .sw-proceso__ramita {
+    display: none;
+  }
+
+  .sw-proceso__pasos {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .sw-proceso__pasos li {
+    position: absolute;
+    display: block;
+    width: 16%;
+  }
+
+  .sw-proceso__paso-texto {
+    gap: 6px;
+  }
+
+  /* Alternados: abajo, arriba, abajo, arriba, abajo de la rama.
+     Cada paso se ubica en un tramo libre entre grupos de hojas. */
+  .sw-proceso__pasos li:nth-child(1) { left: 6%;  top: 66%; }
+  .sw-proceso__pasos li:nth-child(2) { left: 26%; bottom: 74%; }
+  .sw-proceso__pasos li:nth-child(3) { left: 42%; top: 74%; }   /* debajo del grupo de tres hojas */
+  .sw-proceso__pasos li:nth-child(4) { left: 61%; bottom: 76%; }
+  .sw-proceso__pasos li:nth-child(5) { left: 85%; top: 66%; width: 19%; }
+
+  /* El texto acompaña el tamaño de la rama */
+  .sw-proceso__pasos .paragraph--small {
+    font-size: clamp(14px, 1.1vw, 16px);
+  }
+
+  .sw-proceso__pasos h3.paragraph {
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.3;
+  }
+}

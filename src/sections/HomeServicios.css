@@ -1,0 +1,64 @@
+.home-servicios {
+  position: relative;
+  overflow: hidden;           /* recorta las hojas que salen de la pantalla */
+  padding-top: 120px;
+  padding-bottom: 96px;
+}
+
+.home-servicios .container {
+  position: relative;
+  z-index: 1;                 /* el texto queda por encima de las hojas */
+}
+
+.home-servicios .title--section,
+.home-servicios__lista {
+  max-width: var(--text-max-width);
+}
+
+.home-servicios__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.home-servicios__item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Link a la página de Servicios (Botón, variante link) */
+.home-servicios__mas {
+  margin-top: 48px;
+}
+
+/* ---------- Hojas decorativas ---------- */
+/* Posiciones tomadas de Figma; se ajustan a ojo una vez que estén los SVG */
+.home-servicios__hojas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.home-servicios__hojas--izq {
+  width: 80px;
+  top: 32px;
+  left: -24px;
+}
+
+.home-servicios__hojas--der {
+  width: 100px;
+  top: 150px;
+  right: -20px;
+}
+
+/* ---------- Responsive ---------- */
+/* Desde tablet: "Creamos" y "Guiamos" lado a lado */
+@media (min-width: 768px) {
+  .home-servicios__lista {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 64px;
+  }
+}

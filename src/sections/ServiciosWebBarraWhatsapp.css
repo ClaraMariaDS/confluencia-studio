@@ -1,0 +1,23 @@
+.sw-barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px 16px;
+  background-color: var(--color-crema);
+  border-top: 1px solid var(--color-linea);
+  box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, 0.45);
+}
+
+/* Botón verde con texto crema */
+.sw-barra .button {
+  --button-fondo: var(--color-green);
+  --button-texto: var(--color-crema);
+  min-height: 52px;
+}
+
+/* En escritorio no hace falta: el botón de WhatsApp está a la vista */
+@media (min-width: 1024px) {
+  .sw-barra {
+    display: none;
+  }
+}

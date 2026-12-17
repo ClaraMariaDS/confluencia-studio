@@ -1,0 +1,33 @@
+.home-confluimos {
+  padding-top: 72px;
+  padding-bottom: 56px;
+}
+
+.home-confluimos .title,
+.home-confluimos__text {
+  max-width: var(--text-max-width);
+}
+
+.home-confluimos__text {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+/* ---------- Responsive ---------- */
+/* Desktop: título a la izquierda, texto a la derecha */
+@media (min-width: 1024px) {
+  .home-confluimos {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+    padding-top: 120px;
+    padding-bottom: 96px;
+  }
+
+  .home-confluimos__text {
+    margin-top: 0;
+  }
+}

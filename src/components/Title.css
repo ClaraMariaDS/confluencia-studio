@@ -1,0 +1,74 @@
+/* ---------- Común a todos los títulos ---------- */
+.title {
+  color: var(--color-title);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ---------- Hero ---------- */
+.title--hero {
+  font-family: var(--font-display);
+  font-size: var(--title-hero-size);
+  line-height: var(--title-hero-line-height);
+  max-width: var(--title-hero-max-width);
+}
+
+/* Palabra resaltada: <em> dentro del título, con una sombra oscura sutil */
+.title--hero em {
+  font-style: italic;
+  color: var(--color-highlight);
+  text-shadow: -1px 1px 0 rgba(36, 30, 34, 0.25);   /* #241E22 al 25% */
+}
+
+/* ---------- Página: título principal de las páginas internas ---------- */
+.title--page {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--title-page-size);
+  line-height: var(--title-page-line-height);
+}
+
+/* ---------- Sección ---------- */
+.title--section {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--title-section-size);
+  line-height: var(--title-section-line-height);
+}
+
+.title--page em,
+.title--section em {
+  font-style: italic;
+  /* Por defecto, mismo color que el título. Una página puede
+     darle otro color definiendo --title-em-color */
+  color: var(--title-em-color, inherit);
+}
+
+/* ---------- Sección en itálica: "Contanos de tu proyecto" ---------- */
+/* Mismo tamaño que el de sección, con la voz itálica del párrafo destacado */
+.title--featured {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-style: italic;
+  font-size: var(--title-section-size);
+  line-height: var(--title-section-line-height);
+}
+
+/* ---------- Subtítulo ---------- */
+.title--subtitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: var(--title-sub-size);
+  line-height: var(--title-sub-line-height);
+}
+/* ---------- Marca: "Confluencia Studio" ---------- */
+.title--marca {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: 7.2px;
+  text-transform: uppercase;
+  color: var(--color-verde-marca);
+}
