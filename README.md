@@ -44,9 +44,9 @@ Deploy: `npm run build` and then `firebase deploy` (hosting serves `dist/`, with
 
 ## How it was built
 
-The code was written with [Claude](https://claude.ai) (Anthropic) as a coding assistant. I defined the structure, directed the implementation, reviewed each change and handled the setup, build and deploy.
+I turned Florencia's design into code, using [Claude](https://claude.ai) (Anthropic) as a coding assistant. I set up the component structure, directed the implementation, reviewed each change and handled the setup, build and deploy.
 
 ## Credits
 
-- **Clara Di Sorbo**: development, content structure and deploy.
-- **Florencia**: brand identity and design.
+- **Florencia**: content, brand design and UX design of the site.
+- **Clara Di Sorbo**: front-end development (design to code) and deploy.
